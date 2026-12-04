@@ -147,7 +147,7 @@ function EmployeeDetails() {
 
             const response =
                 await API.get(
-                    `/ employees / ${id} `
+                    `/employees/${id}`
                 );
 
             const employeeData =
