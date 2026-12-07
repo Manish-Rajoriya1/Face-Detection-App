@@ -48,6 +48,7 @@ function AdminAttendance() {
     const [error, setError] =
         useState("");
 
+
     // ==========================================
     // FETCH ATTENDANCE
     // ==========================================
@@ -161,7 +162,25 @@ function AdminAttendance() {
         const m =
             totalMinutes % 60;
 
-        return `${h}h ${String(m).padStart(2, "0")}m`;
+        return `${h}h ${String(m).padStart(2, "0")} m`;
+    };
+
+
+    // ==========================================
+    // LOCATION LINK
+    // ==========================================
+
+    const getLocationLink = (location) => {
+
+        if (
+            !location ||
+            location.latitude == null ||
+            location.longitude == null
+        ) {
+            return null;
+        }
+
+        return `https://www.google.com/maps?q=${location.latitude},${location.longitude}`;
     };
 
 
@@ -566,6 +585,14 @@ function AdminAttendance() {
                                     </th>
 
                                     <th>
+                                        Check-in Location
+                                    </th>
+
+                                    <th>
+                                        Check-out Location
+                                    </th>
+
+                                    <th>
                                         Working Hours
                                     </th>
 
@@ -589,6 +616,8 @@ function AdminAttendance() {
                                             }
                                         >
 
+                                            {/* EMPLOYEE */}
+
                                             <td>
 
                                                 <div className="employee-cell">
@@ -603,6 +632,7 @@ function AdminAttendance() {
                                                                 }
                                                                 alt={item.name}
                                                             />
+
                                                         ) : (
 
                                                             <span>
@@ -636,38 +666,112 @@ function AdminAttendance() {
                                             </td>
 
 
+                                            {/* DEPARTMENT */}
+
                                             <td>
                                                 {item.department ||
                                                     "--"}
                                             </td>
 
 
+                                            {/* CHECK IN */}
+
                                             <td>
+
                                                 <span className="time-value">
+
                                                     {formatTime(
                                                         item.checkIn
                                                     )}
+
                                                 </span>
+
                                             </td>
 
 
+                                            {/* CHECK OUT */}
+
                                             <td>
+
                                                 <span className="time-value">
+
                                                     {formatTime(
                                                         item.checkOut
                                                     )}
+
                                                 </span>
+
                                             </td>
 
 
+                                            {/* CHECK-IN LOCATION */}
+
                                             <td>
+
+                                                {getLocationLink(
+                                                    item.checkInLocation
+                                                ) ? (
+
+                                                    <a
+                                                        href={getLocationLink(
+                                                            item.checkInLocation
+                                                        )}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        📍 View Location
+                                                    </a>
+
+                                                ) : (
+
+                                                    "--"
+
+                                                )}
+
+                                            </td>
+
+
+                                            {/* CHECK-OUT LOCATION */}
+
+                                            <td>
+
+                                                {getLocationLink(
+                                                    item.checkOutLocation
+                                                ) ? (
+
+                                                    <a
+                                                        href={getLocationLink(
+                                                            item.checkOutLocation
+                                                        )}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        📍 View Location
+                                                    </a>
+
+                                                ) : (
+
+                                                    "--"
+
+                                                )}
+
+                                            </td>
+
+
+                                            {/* WORKING HOURS */}
+
+                                            <td>
+
                                                 <strong>
                                                     {formatHours(
                                                         item.workingHours
                                                     )}
                                                 </strong>
+
                                             </td>
 
+
+                                            {/* STATUS */}
 
                                             <td>
 

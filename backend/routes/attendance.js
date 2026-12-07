@@ -172,6 +172,8 @@ router.post(
 
         try {
 
+            const { location } = req.body || {};
+
             const employeeId =
                 req.user.employeeId;
 
@@ -243,6 +245,9 @@ router.post(
                 existingAttendance.checkIn =
                     now;
 
+                existingAttendance.checkInLocation =
+                    location || null;
+
                 existingAttendance.status =
                     "Present";
 
@@ -259,6 +264,8 @@ router.post(
                         date: today,
 
                         checkIn: now,
+
+                        checkInLocation: location || null,
 
                         status: "Present",
 

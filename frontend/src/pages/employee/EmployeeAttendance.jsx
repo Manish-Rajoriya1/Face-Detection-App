@@ -5,6 +5,76 @@ import "./EmployeeAttendance.css";
 const FACE_SERVICE_URL =
     import.meta.env.VITE_FACE_SERVICE_URL;
 
+// ==========================================
+// GET CURRENT LOCATION
+// ==========================================
+
+const getCurrentLocation = () => {
+    return new Promise((resolve, reject) => {
+
+        if (!navigator.geolocation) {
+            reject(
+                new Error(
+                    "Location is not supported by this browser."
+                )
+            );
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+
+                resolve({
+                    latitude:
+                        position.coords.latitude,
+
+                    longitude:
+                        position.coords.longitude,
+
+                    accuracy:
+                        position.coords.accuracy
+                });
+            },
+
+            (error) => {
+
+                console.error(
+                    "Location error:",
+                    error
+                );
+
+                let message =
+                    "Unable to get your current location.";
+
+                if (error.code === 1) {
+                    message =
+                        "Location permission denied. Please allow location access.";
+                }
+
+                if (error.code === 2) {
+                    message =
+                        "Current location is unavailable.";
+                }
+
+                if (error.code === 3) {
+                    message =
+                        "Location request timed out. Please try again.";
+                }
+
+                reject(
+                    new Error(message)
+                );
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+        );
+    });
+};
+
 const EmployeeAttendance = () => {
     const [attendance, setAttendance] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -339,9 +409,20 @@ const EmployeeAttendance = () => {
     // =========================
     const performCheckIn = async () => {
         try {
+            const location =
+                await getCurrentLocation();
+
+            console.log(
+                "📍 Check-in location:",
+                location
+            );
+
             const response =
                 await employeeAPI.post(
-                    "/attendance/check-in"
+                    "/attendance/check-in",
+                    {
+                        location
+                    }
                 );
 
             setAttendance(
@@ -353,6 +434,7 @@ const EmployeeAttendance = () => {
             );
 
         } catch (error) {
+
             console.error(
                 "Check-in error:",
                 error
@@ -360,6 +442,7 @@ const EmployeeAttendance = () => {
 
             throw new Error(
                 error.response?.data?.message ||
+                error.message ||
                 "Unable to check in."
             );
         }
@@ -370,9 +453,20 @@ const EmployeeAttendance = () => {
     // =========================
     const performCheckOut = async () => {
         try {
+            const location =
+                await getCurrentLocation();
+
+            console.log(
+                "📍 Check-out location:",
+                location
+            );
+
             const response =
                 await employeeAPI.post(
-                    "/attendance/check-out"
+                    "/attendance/check-out",
+                    {
+                        location
+                    }
                 );
 
             setAttendance(
@@ -384,6 +478,7 @@ const EmployeeAttendance = () => {
             );
 
         } catch (error) {
+
             console.error(
                 "Check-out error:",
                 error
@@ -391,6 +486,7 @@ const EmployeeAttendance = () => {
 
             throw new Error(
                 error.response?.data?.message ||
+                error.message ||
                 "Unable to check out."
             );
         }
@@ -399,78 +495,78 @@ const EmployeeAttendance = () => {
     // =========================
     // MANUAL CHECK-IN
     // =========================
-    const handleCheckIn = async () => {
-        try {
-            setActionLoading(true);
-            setMessage("");
-            setError("");
+    // const handleCheckIn = async () => {
+    //     try {
+    //         setActionLoading(true);
+    //         setMessage("");
+    //         setError("");
 
-            const response =
-                await employeeAPI.post(
-                    "/attendance/check-in"
-                );
+    //         const response =
+    //             await employeeAPI.post(
+    //                 "/attendance/check-in"
+    //             );
 
-            setAttendance(
-                response.data.attendance
-            );
+    //         setAttendance(
+    //             response.data.attendance
+    //         );
 
-            setMessage(
-                "Check-in successful."
-            );
+    //         setMessage(
+    //             "Check-in successful."
+    //         );
 
-        } catch (error) {
-            console.error(
-                "Check-in error:",
-                error
-            );
+    //     } catch (error) {
+    //         console.error(
+    //             "Check-in error:",
+    //             error
+    //         );
 
-            setError(
-                error.response?.data?.message ||
-                "Unable to check in."
-            );
+    //         setError(
+    //             error.response?.data?.message ||
+    //             "Unable to check in."
+    //         );
 
-        } finally {
-            setActionLoading(false);
-        }
-    };
+    //     } finally {
+    //         setActionLoading(false);
+    //     }
+    // };
 
     // =========================
     // MANUAL CHECK-OUT
     // =========================
-    const handleCheckOut = async () => {
-        try {
-            setActionLoading(true);
-            setMessage("");
-            setError("");
+    // const handleCheckOut = async () => {
+    //     try {
+    //         setActionLoading(true);
+    //         setMessage("");
+    //         setError("");
 
-            const response =
-                await employeeAPI.post(
-                    "/attendance/check-out"
-                );
+    //         const response =
+    //             await employeeAPI.post(
+    //                 "/attendance/check-out"
+    //             );
 
-            setAttendance(
-                response.data.attendance
-            );
+    //         setAttendance(
+    //             response.data.attendance
+    //         );
 
-            setMessage(
-                "Check-out successful."
-            );
+    //         setMessage(
+    //             "Check-out successful."
+    //         );
 
-        } catch (error) {
-            console.error(
-                "Check-out error:",
-                error
-            );
+    //     } catch (error) {
+    //         console.error(
+    //             "Check-out error:",
+    //             error
+    //         );
 
-            setError(
-                error.response?.data?.message ||
-                "Unable to check out."
-            );
+    //         setError(
+    //             error.response?.data?.message ||
+    //             "Unable to check out."
+    //         );
 
-        } finally {
-            setActionLoading(false);
-        }
-    };
+    //     } finally {
+    //         setActionLoading(false);
+    //     }
+    // };
 
     // =========================
     // FORMAT TIME
@@ -902,7 +998,7 @@ const EmployeeAttendance = () => {
                     {/* =========================
                         FALLBACK ACTION PANEL
                     ========================= */}
-                    <div className="attendance-action-panel">
+                    {/* <div className="attendance-action-panel">
 
                         <div className="attendance-action-content">
 
@@ -970,7 +1066,7 @@ const EmployeeAttendance = () => {
 
                         </div>
 
-                    </div>
+                    </div> */}
 
                     {/* =========================
                         INFORMATION

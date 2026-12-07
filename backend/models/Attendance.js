@@ -26,6 +26,48 @@ const attendanceSchema = new mongoose.Schema(
             default: null
         },
 
+        // ==========================================
+        // CHECK-IN LOCATION
+        // ==========================================
+
+        checkInLocation: {
+            latitude: {
+                type: Number,
+                default: null
+            },
+
+            longitude: {
+                type: Number,
+                default: null
+            },
+
+            accuracy: {
+                type: Number,
+                default: null
+            }
+        },
+
+        // ==========================================
+        // CHECK-OUT LOCATION
+        // ==========================================
+
+        checkOutLocation: {
+            latitude: {
+                type: Number,
+                default: null
+            },
+
+            longitude: {
+                type: Number,
+                default: null
+            },
+
+            accuracy: {
+                type: Number,
+                default: null
+            }
+        },
+
         status: {
             type: String,
             enum: ["Present", "Absent", "Late", "Half Day"],
