@@ -862,8 +862,16 @@ router.get(
                                 record?.checkIn ||
                                 null,
 
+                            checkInLocation:
+                                record?.checkInLocation ||
+                                null,
+
                             checkOut:
                                 record?.checkOut ||
+                                null,
+
+                            checkOutLocation:
+                                record?.checkOutLocation ||
                                 null,
 
                             workingHours:
