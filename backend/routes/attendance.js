@@ -172,10 +172,11 @@ router.post(
 
         try {
 
-            const { location } = req.body || {};
-
             const employeeId =
                 req.user.employeeId;
+
+            const { location } =
+                req.body || {};
 
             if (!employeeId) {
                 return res.status(400).json({
@@ -265,7 +266,8 @@ router.post(
 
                         checkIn: now,
 
-                        checkInLocation: location || null,
+                        checkInLocation:
+                            location || null,
 
                         status: "Present",
 
@@ -310,6 +312,10 @@ router.post(
 
             const employeeId =
                 req.user.employeeId;
+
+            // Get GPS location sent by frontend
+            const { location } =
+                req.body || {};
 
             if (!employeeId) {
                 return res.status(400).json({
@@ -364,6 +370,10 @@ router.post(
 
             attendance.checkOut =
                 now;
+
+            // Save checkout GPS location
+            attendance.checkOutLocation =
+                location || null;
 
 
             const difference =
@@ -1169,8 +1179,16 @@ router.get(
                                 record.checkIn ||
                                 null,
 
+                            checkInLocation:
+                                record.checkInLocation ||
+                                null,
+
                             checkOut:
                                 record.checkOut ||
+                                null,
+
+                            checkOutLocation:
+                                record.checkOutLocation ||
                                 null,
 
                             workingHours:
@@ -1285,8 +1303,16 @@ router.get(
                             record.checkIn ||
                             null,
 
+                        checkInLocation:
+                            record.checkInLocation ||
+                            null,
+
                         checkOut:
                             record.checkOut ||
+                            null,
+
+                        checkOutLocation:
+                            record.checkOutLocation ||
                             null,
 
                         workingHours:

@@ -461,6 +461,8 @@ const EmployeeAttendance = () => {
                 location
             );
 
+            console.log("🚀 performCheckOut CALLED");
+
             const response =
                 await employeeAPI.post(
                     "/attendance/check-out",
