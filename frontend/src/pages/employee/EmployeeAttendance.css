@@ -320,6 +320,7 @@
     background: #ffffff;
     border: 1px solid #e8ebf0;
     border-radius: 16px;
+    margin-top: 10px !important;
 }
 
 .attendance-info-icon {
@@ -554,82 +555,98 @@
 ========================================= */
 
 .face-camera-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    overflow: visible !important;
 }
 
 .face-camera-frame {
-    position: relative;
-    width: min(100%, 640px);
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: 18px;
-    background: #111827;
-    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+    position: relative !important;
+    width: min(100%, 640px) !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+    border-radius: 24px !important;
+    background: #111827 !important;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18) !important;
+    isolation: isolate !important;
 }
 
 .face-camera-frame video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transform: scaleX(-1);
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    display: block !important;
+    border-radius: inherit !important;
+    transform: scaleX(-1) !important;
 }
-
 
 /* =========================================
    FACE SCAN OVERLAY
 ========================================= */
 
 .face-scan-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
 }
 
 .face-corner {
-    position: absolute;
-    width: 45px;
-    height: 45px;
-    border-color: #ffffff;
-    border-style: solid;
+    position: absolute !important;
+    width: 45px !important;
+    height: 45px !important;
+    border-color: #ffffff !important;
+    border-style: solid !important;
+    z-index: 3 !important;
 }
 
 .face-corner.top-left {
-    top: 25%;
-    left: 30%;
-    border-width: 3px 0 0 3px;
+    top: 25% !important;
+    left: 30% !important;
+    border-width: 3px 0 0 3px !important;
 }
 
 .face-corner.top-right {
-    top: 25%;
-    right: 30%;
-    border-width: 3px 3px 0 0;
+    top: 25% !important;
+    right: 30% !important;
+    border-width: 3px 3px 0 0 !important;
 }
 
 .face-corner.bottom-left {
-    bottom: 25%;
-    left: 30%;
-    border-width: 0 0 3px 3px;
+    bottom: 25% !important;
+    left: 30% !important;
+    border-width: 0 0 3px 3px !important;
 }
 
 .face-corner.bottom-right {
-    bottom: 25%;
-    right: 30%;
-    border-width: 0 3px 3px 0;
+    bottom: 25% !important;
+    right: 30% !important;
+    border-width: 0 3px 3px 0 !important;
 }
 
 .face-scan-line {
-    position: absolute;
-    left: 30%;
-    right: 30%;
-    top: 27%;
-    height: 2px;
-    background: #14b8a6;
-    box-shadow: 0 0 12px rgba(20, 184, 166, 0.9);
-    animation: faceScan 2s ease-in-out infinite;
+    position: absolute !important;
+    left: 30% !important;
+    right: 30% !important;
+    top: 27% !important;
+    height: 2px !important;
+    background: #14b8a6 !important;
+    box-shadow: 0 0 12px rgba(20, 184, 166, 0.9) !important;
+    animation: faceScan 2s ease-in-out infinite !important;
+    z-index: 3 !important;
 }
 
 @keyframes faceScan {
@@ -649,94 +666,214 @@
     }
 }
 
-
 /* =========================================
    CAMERA BUTTONS
 ========================================= */
 
 .face-camera-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    width: 80% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
 }
 
 .face-verify-button,
 .face-cancel-button {
-    border: none;
-    border-radius: 10px;
-    padding: 12px 20px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: 0.25s ease;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 20px !important;
+    min-height: 46px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    transition: 0.25s ease !important;
+    margin-bottom: 10px !important;
 }
 
 .face-verify-button {
-    background: #0d9488;
-    color: #ffffff;
+    background: #0d9488 !important;
+    color: #ffffff !important;
 }
 
 .face-verify-button:hover {
-    background: #0f766e;
-    transform: translateY(-2px);
+    background: #0f766e !important;
+    transform: translateY(-2px) !important;
 }
 
 .face-cancel-button {
-    background: #f1f5f9;
-    color: #475569;
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    margin-bottom: 10px !important;
 }
 
 .face-cancel-button:hover {
-    background: #e2e8f0;
+    background: #e2e8f0 !important;
 }
 
 .face-verify-button:disabled,
 .face-cancel-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
 }
 
-
 /* =========================================
-   RESPONSIVE
+   CAMERA RESPONSIVE
 ========================================= */
 
 @media (max-width: 768px) {
 
     .face-attendance-panel {
-        padding: 20px;
+        padding: 20px 14px !important;
+        overflow: hidden !important;
     }
 
+    .face-camera-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    /* PERFECT CIRCLE CAMERA ON MOBILE */
     .face-camera-frame {
-        width: 100%;
+        width: min(82vw, 340px) !important;
+        height: min(82vw, 340px) !important;
+        max-width: 340px !important;
+        max-height: 340px !important;
+        aspect-ratio: 1 / 1 !important;
+        margin: 0 auto !important;
+        border-radius: 50% !important;
+        overflow: hidden !important;
+        flex-shrink: 0 !important;
+        clip-path: circle(50% at 50% 50%) !important;
     }
 
-    .face-corner.top-left,
+    .face-camera-frame video {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 100% !important;
+        min-height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+        border-radius: 50% !important;
+        transform: scaleX(-1) !important;
+    }
+
+    /* Circle scan guide */
+    .face-scan-overlay {
+        border-radius: 50% !important;
+        overflow: hidden !important;
+    }
+
+    .face-corner {
+        width: 30px !important;
+        height: 30px !important;
+        border-width: 2px !important;
+    }
+
+    .face-corner.top-left {
+        top: 22% !important;
+        left: 22% !important;
+        border-width: 2px 0 0 2px !important;
+    }
+
+    .face-corner.top-right {
+        top: 22% !important;
+        right: 22% !important;
+        border-width: 2px 2px 0 0 !important;
+    }
+
     .face-corner.bottom-left {
-        left: 20%;
+        bottom: 22% !important;
+        left: 22% !important;
+        border-width: 0 0 2px 2px !important;
     }
 
-    .face-corner.top-right,
     .face-corner.bottom-right {
-        right: 20%;
+        bottom: 22% !important;
+        right: 22% !important;
+        border-width: 0 2px 2px 0 !important;
     }
 
     .face-scan-line {
-        left: 20%;
-        right: 20%;
+        left: 22% !important;
+        right: 22% !important;
+        top: 27% !important;
+        height: 2px !important;
     }
 
     .face-camera-actions {
-        width: 100%;
+        width: 100% !important;
+        max-width: 340px !important;
+        margin: 0 auto !important;
+        flex-direction: column !important;
+        gap: 10px !important;
     }
 
     .face-verify-button,
     .face-cancel-button {
-        width: 100%;
+        width: 80% !important;
+        min-height: 30px !important;
+        margin-bottom: 7px !important;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .face-attendance-panel {
+        padding: 16px 10px !important;
+    }
+
+    .face-camera-frame {
+        width: min(84vw, 300px) !important;
+        height: min(84vw, 300px) !important;
+        max-width: 300px !important;
+        max-height: 300px !important;
+        border-radius: 50% !important;
+    }
+
+    .face-camera-actions {
+        max-width: 300px !important;
+    }
+}
+
+
+/* =========================================
+   REMOVE FACE CORNER BRACKETS
+========================================= */
+
+.face-corner,
+.face-corner.top-left,
+.face-corner.top-right,
+.face-corner.bottom-left,
+.face-corner.bottom-right {
+    display: none !important;
+}
+
+/* Keep the circular camera clean */
+.face-camera-frame {
+    overflow: hidden !important;
+}
+
+@media (max-width: 768px) {
+    .face-camera-frame {
+        border-radius: 50% !important;
+        clip-path: circle(50% at 50% 50%) !important;
+    }
+
+    .face-camera-frame video {
+        border-radius: 50% !important;
+    }
+
+    .face-scan-overlay {
+        border-radius: 50% !important;
+        overflow: hidden !important;
     }
 }

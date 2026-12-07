@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
-
 /* ---------- Tokens ---------- */
 .employee-login-page {
     --emp-bg: #e9eef5;
@@ -569,5 +567,133 @@
     .employee-login-button,
     .employee-password-toggle {
         transition: none;
+    }
+}
+
+
+/* =========================================================
+   CHANGE PASSWORD PAGE
+   The Change Password JSX uses .employee-login-card directly
+   without .employee-login-panel / .emp-visual.
+   These rules keep that page clean without changing Login.
+   ========================================================= */
+
+/* Direct-child icon means this is the Change Password card */
+.employee-login-card:has(> .employee-login-icon) {
+    max-width: 520px;
+    height: auto;
+    min-height: 0;
+    display: block;
+    padding: 42px 44px 38px;
+    overflow: visible;
+}
+
+.employee-login-card:has(> .employee-login-icon) .employee-login-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    font-size: 25px;
+}
+
+.employee-login-card:has(> .employee-login-icon) h2 {
+    margin: 0 0 8px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--emp-ink);
+}
+
+.employee-login-card:has(> .employee-login-icon) .employee-login-subtitle {
+    max-width: 390px;
+    margin: 0 auto 24px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.employee-login-card:has(> .employee-login-icon) form {
+    width: 100%;
+}
+
+.employee-login-card:has(> .employee-login-icon) .employee-form-group {
+    margin-bottom: 16px;
+}
+
+.employee-login-card:has(> .employee-login-icon) .employee-login-button {
+    margin-top: 8px;
+}
+
+.employee-login-card:has(> .employee-login-icon) .employee-login-error {
+    margin-bottom: 18px;
+}
+
+/* Change-password page on small screens */
+@media (max-width: 760px) {
+    .employee-login-page {
+        position: fixed;
+        padding: 14px;
+        overflow-y: auto;
+        align-items: center;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) {
+        width: 100%;
+        max-width: 440px;
+        min-height: auto;
+        padding: 30px 22px 26px;
+        border-radius: 18px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) .employee-login-icon {
+        width: 52px;
+        height: 52px;
+        margin-bottom: 16px;
+        font-size: 23px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) h2 {
+        font-size: 24px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) .employee-login-subtitle {
+        margin-bottom: 22px;
+        font-size: 13.5px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) .employee-form-group {
+        margin-bottom: 14px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) .employee-input-wrapper,
+    .employee-login-card:has(> .employee-login-icon) .employee-login-button {
+        height: 48px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+    .employee-login-page {
+        padding: 10px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) {
+        padding: 24px 16px 22px;
+        border-radius: 16px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) h2 {
+        font-size: 22px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) .employee-login-subtitle {
+        font-size: 13px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) .employee-form-group label {
+        font-size: 13px;
+    }
+
+    .employee-login-card:has(> .employee-login-icon) .employee-input-wrapper {
+        padding: 0 10px;
     }
 }
