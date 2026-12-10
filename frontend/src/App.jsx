@@ -46,7 +46,7 @@ import LeaveRequest from "./pages/employee/LeaveRequest";
 import LeaveRequests from "./pages/admin/LeaveRequests";
 import FaceCapture from "./pages/FaceCapture";
 import Announcements from "./pages/admin/Announcements";
-
+import NotFound from "./pages/NotFound";
 
 // ======================================================
 // SECRET ADMIN PATH
@@ -162,7 +162,7 @@ function AdminTopbar({ onToggleSidebar }) {
       if (!notification.isRead) {
 
         await API.patch(
-          `/ notifications / ${notification._id}/read`
+          `/notifications/${notification._id}/read`
         );
 
       }
@@ -1174,16 +1174,13 @@ function App() {
 
 
       {/* ==================================================
-                     FALLBACK
+                     404 PAGE
           ================================================== */}
 
       <Route
         path="*"
         element={
-          <Navigate
-            to="/employee-login"
-            replace
-          />
+          <NotFound />
         }
       />
 
