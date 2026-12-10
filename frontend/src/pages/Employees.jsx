@@ -1267,7 +1267,7 @@ function Employees() {
                                                     <div className="employee-actions">
 
                                                         <Link
-                                                            to={`/admin/employees/${employee._id}`}
+                                                            to={`/admin-portal-7x9k/employees/${employee._id}`}
                                                             className="employee-view-profile-btn"
                                                         >
                                                             View Profile

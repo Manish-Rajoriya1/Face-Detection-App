@@ -265,8 +265,8 @@ function EmployeeDetails() {
         setSelectedImage(null);
 
         setImagePreview(
-            employeeData.profileImage
-                ? `${import.meta.env.VITE_API_BASE_URL}${employeeData.profileImage}`
+            employee.profileImage
+                ? `${import.meta.env.VITE_API_BASE_URL}${employee.profileImage}`
                 : ""
         );
 
@@ -696,9 +696,8 @@ function EmployeeDetails() {
     // ======================================================
 
     const openFaceCapture = () => {
-
         navigate(
-            `/admin/face-capture/${employee.employeeId}`
+            `/admin-portal-7x9k/face-capture/${employee.employeeId}`
         );
     };
 
