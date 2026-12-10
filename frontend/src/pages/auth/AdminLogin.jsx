@@ -212,10 +212,105 @@ function AdminLogin() {
 
     const handleChange = (e) => {
 
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
+        const {
+            name,
+            value
+        } = e.target;
+
+
+        if (name === "email") {
+
+            setFormData((prev) => ({
+                ...prev,
+                email: value
+                    .replace(/\s/g, "")
+                    .toLowerCase()
+                    .slice(0, 254)
+            }));
+
+            return;
+        }
+
+
+        if (name === "password") {
+
+            setFormData((prev) => ({
+                ...prev,
+                password: value.slice(0, 128)
+            }));
+
+            return;
+        }
+
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value
+        }));
+
+    };
+
+
+    /* ======================================================
+       FORM VALIDATION
+       ====================================================== */
+
+    const validateForm = () => {
+
+        const email =
+            formData.email.trim().toLowerCase();
+
+        const password =
+            formData.password;
+
+
+        if (!email) {
+
+            return "Please enter your email address.";
+
+        }
+
+
+        if (email.length > 254) {
+
+            return "Email address is too long.";
+
+        }
+
+
+        const emailRegex =
+            /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+
+        if (!emailRegex.test(email)) {
+
+            return "Please enter a valid email address.";
+
+        }
+
+
+        if (!password) {
+
+            return "Please enter your password.";
+
+        }
+
+
+        if (password.length < 6) {
+
+            return "Password must be at least 6 characters.";
+
+        }
+
+
+        if (password.length > 128) {
+
+            return "Password is too long.";
+
+        }
+
+
+        return "";
 
     };
 
@@ -230,6 +325,20 @@ function AdminLogin() {
 
         setError("");
 
+
+        const validationError =
+            validateForm();
+
+
+        if (validationError) {
+
+            setError(validationError);
+
+            return;
+
+        }
+
+
         setLoading(true);
 
 
@@ -237,11 +346,20 @@ function AdminLogin() {
 
             const response = await API.post(
                 "/auth/admin/login",
-                formData
+                {
+                    email:
+                        formData.email
+                            .trim()
+                            .toLowerCase(),
+
+                    password:
+                        formData.password
+                }
             );
 
 
-            const { token, user } = response.data;
+            const { token, user } =
+                response.data;
 
 
             /* ==================================================
@@ -447,6 +565,7 @@ function AdminLogin() {
                                     value={formData.email}
                                     onChange={handleChange}
                                     autoComplete="username"
+                                    maxLength={254}
                                     required
                                 />
 
@@ -480,6 +599,7 @@ function AdminLogin() {
                                     value={formData.password}
                                     onChange={handleChange}
                                     autoComplete="current-password"
+                                    maxLength={128}
                                     required
                                 />
 
