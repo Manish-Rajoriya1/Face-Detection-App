@@ -49,6 +49,13 @@ import Announcements from "./pages/admin/Announcements";
 
 
 // ======================================================
+// SECRET ADMIN PATH
+// ======================================================
+
+const ADMIN_PANEL_PATH = "/admin-portal-7x9k";
+
+
+// ======================================================
 // ADMIN TOP NAVBAR
 // ======================================================
 
@@ -56,22 +63,34 @@ function AdminTopbar({ onToggleSidebar }) {
 
   const [showLogout, setShowLogout] = useState(false);
 
-  // Notification state
   const [showNotifications, setShowNotifications] = useState(false);
+
   const [notifications, setNotifications] = useState([]);
+
   const [unreadCount, setUnreadCount] = useState(0);
-  const [notificationLoading, setNotificationLoading] = useState(false);
+
+  const [notificationLoading, setNotificationLoading] =
+    useState(false);
 
   const navigate = useNavigate();
+
+
+  // ======================================================
+  // GET ADMIN USER
+  // ======================================================
 
   let adminUser = {};
 
   try {
+
     adminUser = JSON.parse(
       localStorage.getItem("adminUser") || "{}"
     );
+
   } catch (error) {
+
     adminUser = {};
+
   }
 
 
@@ -85,7 +104,9 @@ function AdminTopbar({ onToggleSidebar }) {
 
       setNotificationLoading(true);
 
-      const response = await API.get("/notifications");
+      const response = await API.get(
+        "/notifications"
+      );
 
       setNotifications(
         response.data.notifications || []
@@ -115,23 +136,33 @@ function AdminTopbar({ onToggleSidebar }) {
 
     loadNotifications();
 
-    const interval = setInterval(() => {
-      loadNotifications();
-    }, 10000);
+    const interval = setInterval(
+      () => {
+        loadNotifications();
+      },
+      10000
+    );
 
-    return () => clearInterval(interval);
+    return () =>
+      clearInterval(interval);
 
   }, []);
 
 
-  const markNotificationRead = async (notification) => {
+  // ======================================================
+  // MARK NOTIFICATION READ
+  // ======================================================
+
+  const markNotificationRead = async (
+    notification
+  ) => {
 
     try {
 
       if (!notification.isRead) {
 
         await API.patch(
-          `/notifications/${notification._id}/read`
+          `/ notifications / ${notification._id}/read`
         );
 
       }
@@ -150,16 +181,22 @@ function AdminTopbar({ onToggleSidebar }) {
       if (!notification.isRead) {
 
         setUnreadCount(
-          (prev) => Math.max(prev - 1, 0)
+          (prev) =>
+            Math.max(prev - 1, 0)
         );
 
       }
 
-      if (notification.type === "leave_request") {
+      if (
+        notification.type ===
+        "leave_request"
+      ) {
 
         setShowNotifications(false);
 
-        navigate("/admin/leave-requests");
+        navigate(
+          `${ADMIN_PANEL_PATH}/leave-requests`
+        );
 
       }
 
@@ -174,6 +211,10 @@ function AdminTopbar({ onToggleSidebar }) {
 
   };
 
+
+  // ======================================================
+  // MARK ALL NOTIFICATIONS READ
+  // ======================================================
 
   const markAllNotificationsRead = async () => {
 
@@ -219,30 +260,21 @@ function AdminTopbar({ onToggleSidebar }) {
     );
 
     window.location.replace(
-      "/admin-login"
+      "/employee-login"
     );
 
   };
 
 
+  // ======================================================
+  // ADMIN TOPBAR UI
+  // ======================================================
+
   return (
     <>
       <header className="topbar">
 
-        {/* LEFT SECTION WITH MOBILE TOGGLE & SEARCH */}
-
         <div className="topbar-left-section">
-
-          {/* <button
-            type="button"
-            className="admin-mobile-toggle"
-            onClick={onToggleSidebar}
-            aria-label="Open navigation menu"
-          >
-            <FaBars />
-          </button> */}
-
-          {/* SEARCH */}
 
           <div className="topbar-search">
 
@@ -258,9 +290,8 @@ function AdminTopbar({ onToggleSidebar }) {
         </div>
 
 
-        {/* RIGHT SIDE */}
-
         <div className="topbar-right">
+
 
           {/* ==================================================
                         NOTIFICATION
@@ -298,6 +329,7 @@ function AdminTopbar({ onToggleSidebar }) {
 
               <FaBell />
 
+
               {unreadCount > 0 && (
 
                 <span
@@ -321,9 +353,11 @@ function AdminTopbar({ onToggleSidebar }) {
                     boxSizing: "border-box"
                   }}
                 >
+
                   {unreadCount > 99
                     ? "99+"
                     : unreadCount}
+
                 </span>
 
               )}
@@ -331,7 +365,9 @@ function AdminTopbar({ onToggleSidebar }) {
             </button>
 
 
-            {/* NOTIFICATION DROPDOWN */}
+            {/* ==================================================
+                         NOTIFICATION DROPDOWN
+                ================================================== */}
 
             {showNotifications && (
 
@@ -351,8 +387,6 @@ function AdminTopbar({ onToggleSidebar }) {
                   overflow: "hidden"
                 }}
               >
-
-                {/* HEADER */}
 
                 <div
                   style={{
@@ -416,8 +450,6 @@ function AdminTopbar({ onToggleSidebar }) {
 
                 </div>
 
-
-                {/* LIST */}
 
                 <div
                   style={{
@@ -620,7 +652,9 @@ function AdminTopbar({ onToggleSidebar }) {
           </div>
 
 
-          {/* ADMIN PROFILE */}
+          {/* ==================================================
+                         ADMIN PROFILE
+              ================================================== */}
 
           <div className="profile">
 
@@ -659,7 +693,9 @@ function AdminTopbar({ onToggleSidebar }) {
           </div>
 
 
-          {/* LOGOUT */}
+          {/* ==================================================
+                         LOGOUT
+              ================================================== */}
 
           <button
             type="button"
@@ -683,7 +719,7 @@ function AdminTopbar({ onToggleSidebar }) {
 
 
       {/* ==================================================
-                        LOGOUT MODAL
+                         LOGOUT MODAL
           ================================================== */}
 
       {showLogout && (
@@ -702,8 +738,6 @@ function AdminTopbar({ onToggleSidebar }) {
             }
           >
 
-            {/* CLOSE */}
-
             <button
               type="button"
               className="logout-modal-close"
@@ -714,8 +748,6 @@ function AdminTopbar({ onToggleSidebar }) {
               <FaTimes />
             </button>
 
-
-            {/* ICON */}
 
             <div className="logout-modal-icon">
               <FaSignOutAlt />
@@ -732,8 +764,6 @@ function AdminTopbar({ onToggleSidebar }) {
               logout from the Admin panel?
             </p>
 
-
-            {/* ACTIONS */}
 
             <div className="logout-modal-actions">
 
@@ -782,7 +812,8 @@ function AdminLayout() {
 
     <div className="app-layout">
 
-      {/* MOBILE BACKDROP OVERLAY */}
+
+      {/* MOBILE BACKDROP */}
 
       {mobileOpen && (
 
@@ -796,7 +827,7 @@ function AdminLayout() {
       )}
 
 
-      {/* SIDEBAR WRAPPER */}
+      {/* SIDEBAR */}
 
       <div
         className={`admin-sidebar-wrapper ${mobileOpen ? "open" : ""
@@ -816,8 +847,6 @@ function AdminLayout() {
 
       <main className="main-content">
 
-        {/* TOP NAVBAR */}
-
         <AdminTopbar
           onToggleSidebar={() =>
             setMobileOpen(
@@ -825,8 +854,6 @@ function AdminLayout() {
             )
           }
         />
-
-        {/* PAGE CONTENT */}
 
         <div className="admin-page-content">
 
@@ -851,8 +878,9 @@ function App() {
 
     <Routes>
 
+
       {/* ==================================================
-                    DEFAULT ROUTE
+                     DEFAULT ROUTE
           ================================================== */}
 
       <Route
@@ -867,11 +895,11 @@ function App() {
 
 
       {/* ==================================================
-                    ADMIN LOGIN
+                     SECRET ADMIN LOGIN
           ================================================== */}
 
       <Route
-        path="/admin-login"
+        path={`${ADMIN_PANEL_PATH}/login`}
         element={
           <AdminLogin />
         }
@@ -879,7 +907,7 @@ function App() {
 
 
       {/* ==================================================
-                    EMPLOYEE LOGIN
+                     EMPLOYEE LOGIN
           ================================================== */}
 
       <Route
@@ -891,7 +919,7 @@ function App() {
 
 
       {/* ==================================================
-                    EMPLOYEE CHANGE PASSWORD
+                     EMPLOYEE CHANGE PASSWORD
           ================================================== */}
 
       <Route
@@ -911,7 +939,7 @@ function App() {
 
 
       {/* ==================================================
-                    ADMIN PANEL
+                     SECURE ADMIN PANEL
           ================================================== */}
 
       <Route
@@ -921,7 +949,7 @@ function App() {
       >
 
         <Route
-          path="/admin"
+          path={ADMIN_PANEL_PATH}
           element={
             <AdminLayout />
           }
@@ -1032,7 +1060,7 @@ function App() {
 
 
       {/* ==================================================
-                    EMPLOYEE PANEL
+                     EMPLOYEE PANEL
           ================================================== */}
 
       <Route
@@ -1146,7 +1174,7 @@ function App() {
 
 
       {/* ==================================================
-                    FALLBACK
+                     FALLBACK
           ================================================== */}
 
       <Route
