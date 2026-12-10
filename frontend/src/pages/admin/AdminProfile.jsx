@@ -68,7 +68,7 @@ function AdminProfile() {
                 err.response?.status === 403) {
                 localStorage.removeItem("adminToken");
                 localStorage.removeItem("adminUser");
-                navigate("/admin-login", { replace: true });
+                navigate("/admin-portal-7x9k/login", { replace: true });
                 return;
             }
 
@@ -286,7 +286,7 @@ function AdminProfile() {
             localStorage.removeItem("adminToken");
             localStorage.removeItem("adminUser");
 
-            navigate("/admin-login", {
+            navigate("/admin-portal-7x9k/login", {
                 replace: true
             });
 

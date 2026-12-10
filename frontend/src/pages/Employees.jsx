@@ -1048,7 +1048,7 @@ function Employees() {
                     </button>
 
                     <Link
-                        to="/admin/register-employee"
+                        to="/admin-portal-7x9k/register-employee"
                         className="refresh-btn add-employee-link"
                     >
                         <FaUserPlus />

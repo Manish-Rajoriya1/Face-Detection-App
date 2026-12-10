@@ -13,6 +13,8 @@ import {
     FaBullhorn
 } from "react-icons/fa";
 
+const ADMIN_PANEL_PATH = "/admin-portal-7x9k";
+
 function Sidebar({ onCloseMobile }) {
 
     const handleLinkClick = () => {
@@ -59,7 +61,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* DASHBOARD */}
 
                 <NavLink
-                    to="/admin"
+                    to={ADMIN_PANEL_PATH}
                     end
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
@@ -79,7 +81,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* EMPLOYEES */}
 
                 <NavLink
-                    to="/admin/employees"
+                    to={`${ADMIN_PANEL_PATH}/employees`}
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
                         isActive
@@ -98,7 +100,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* REGISTER EMPLOYEE */}
 
                 <NavLink
-                    to="/admin/register-employee"
+                    to={`${ADMIN_PANEL_PATH}/register-employee`}
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
                         isActive
@@ -117,7 +119,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* ATTENDANCE */}
 
                 <NavLink
-                    to="/admin/attendance"
+                    to={`${ADMIN_PANEL_PATH}/attendance`}
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
                         isActive
@@ -136,7 +138,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* ATTENDANCE SETTINGS */}
 
                 <NavLink
-                    to="/admin/attendance-settings"
+                    to={`${ADMIN_PANEL_PATH}/attendance-settings`}
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
                         isActive
@@ -155,7 +157,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* LEAVE REQUESTS */}
 
                 <NavLink
-                    to="/admin/leave-requests"
+                    to={`${ADMIN_PANEL_PATH}/leave-requests`}
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
                         isActive
@@ -174,7 +176,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* ANNOUNCEMENTS */}
 
                 <NavLink
-                    to="/admin/announcements"
+                    to={`${ADMIN_PANEL_PATH}/announcements`}
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
                         isActive
@@ -205,7 +207,7 @@ function Sidebar({ onCloseMobile }) {
                 {/* PROFILE SETTINGS */}
 
                 <NavLink
-                    to="/admin/admin-profile"
+                    to={`${ADMIN_PANEL_PATH}/admin-profile`}
                     onClick={handleLinkClick}
                     className={({ isActive }) =>
                         isActive

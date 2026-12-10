@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+const ADMIN_PANEL_PATH = "/admin-portal-7x9k";
 
 import {
     FaBell,
@@ -104,7 +105,7 @@ function Navbar() {
             if (!notification.isRead) {
 
                 await API.patch(
-                    `/ notifications / ${notification._id}/read`
+                    `/notifications/${notification._id}/read`
                 );
 
             }
@@ -128,7 +129,7 @@ function Navbar() {
 
             setShowNotifications(false);
 
-            navigate("/admin/leave-requests");
+            navigate("/admin-portal-7x9k/leave-requests");
 
         } catch (error) {
 
@@ -137,7 +138,7 @@ function Navbar() {
                 error
             );
 
-            navigate("/admin/leave-requests");
+            navigate("/admin-portal-7x9k/leave-requests");
 
         }
     };
@@ -211,7 +212,7 @@ function Navbar() {
             "adminUser"
         );
 
-        navigate("/admin-login", {
+        navigate("/admin-portal-7x9k/login", {
             replace: true
         });
 
@@ -423,7 +424,7 @@ function Navbar() {
                                             );
 
                                             navigate(
-                                                "/admin/leave-requests"
+                                                `${ADMIN_PANEL_PATH}/leave-requests`
                                             );
                                         }}
                                     >

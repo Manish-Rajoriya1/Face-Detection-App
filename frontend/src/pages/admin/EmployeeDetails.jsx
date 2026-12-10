@@ -664,7 +664,7 @@ function EmployeeDetails() {
             setTimeout(() => {
 
                 navigate(
-                    "/admin/employees"
+                    "/admin-portal-7x9k/employees"
                 );
 
             }, 900);
@@ -794,7 +794,7 @@ function EmployeeDetails() {
                     </p>
 
                     <Link
-                        to="/admin/employees"
+                        to="/admin-portal-7x9k/employees"
                         className="details-back-btn"
                     >
                         <FaArrowLeft />
@@ -855,7 +855,7 @@ function EmployeeDetails() {
             <div className="employee-details-header">
 
                 <Link
-                    to="/admin/employees"
+                    to="/admin-portal-7x9k/employees"
                     className="details-back-btn"
                 >
                     <FaArrowLeft />
